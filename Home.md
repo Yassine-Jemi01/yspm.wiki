@@ -1,8 +1,5 @@
 # yspm Wiki
 
-![Go](https://upload.wikimedia.org/wikipedia/commons/0/05/Go_Logo_Blue.svg)
-
-![Tux](https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg)
 
 ## Overview
 
@@ -898,7 +895,3 @@ The goal is to support real operating-system packages without requiring every ap
 
 ---
 
-# Image Sources
-
-* Go logo: [[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Go_Logo_Blue.svg)](https://commons.wikimedia.org/wiki/File:Go_Logo_Blue.svg)
-* Tux: [[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tux.svg)](https://commons.wikimedia.org/wiki/File:Tux.svg)
