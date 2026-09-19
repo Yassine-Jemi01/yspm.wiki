@@ -1,81 +1,124 @@
-<html><head></head><body><h1>yspm</h1><p><strong>A small Linux package manager written in Go.</strong></p><p><strong>Current version:</strong> <code inline="">v0.1.0</code><br><strong>Release:</strong> First release<br><strong>Platform:</strong> Linux x86_64</p><p><code inline="">yspm</code> is a small, stable-release package manager designed to provide a simple and understandable package-management workflow.</p><pre><code class="language-text">yspm update
-yspm search firefox
-yspm info firefox
-yspm install firefox
-yspm list
-yspm upgrade
-yspm remove firefox
-</code></pre><hr><h2>Table of Contents</h2><ul><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#goals">Goals</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#project-status">Project Status</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#installation">Installation</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#first-use">First Use</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#commands">Commands</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#package-format">Package Format</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#package-types">Package Types</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#dependencies">Dependencies</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#repository">Repository</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#stable-release-model">Stable Release Model</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#external-upstream-packages">External Upstream Packages</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#security">Security</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#security-limitations">Security Limitations</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#architecture">Architecture</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#installation-flow">Installation Flow</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#local-repository-testing">Local Repository Testing</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#development">Development</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#troubleshooting">Troubleshooting</a></p></li><li><p><a href="https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#references">References</a></p></li></ul><hr><h1>Goals</h1><p>yspm focuses on:</p><ul><li><p>A small and predictable CLI</p></li><li><p>Stable numbered repository releases</p></li><li><p>Package metadata and dependency handling</p></li><li><p>SHA-256 package verification</p></li><li><p>Local package caching</p></li><li><p>Safe installation and removal</p></li><li><p>A simple Go codebase</p></li><li><p>Clear separation between package metadata and package contents</p></li><li><p>Explicit and predictable package upgrades</p></li></ul><p>The goal is not to reproduce the full complexity of a distribution package manager.</p><p>The goal is to build a small package manager that is understandable, usable, and extensible.</p><hr><h1>Project Status</h1><p><code inline="">v0.1.0</code> is the first release of yspm.</p><p>The first release intentionally keeps the feature set small.</p><p>The yspm client currently focuses on consuming repository metadata and managing packages locally. Repository administration, package-building tools, and advanced repository infrastructure are outside the scope of this release.</p><p>Future versions may expand the package format, repository system, release management, security model, and developer tooling.</p><hr><h1>Installation</h1><h2>Requirements</h2><ul><li><p>Linux</p></li><li><p>x86_64</p></li><li><p>Go 1.23 or newer when building from source</p></li></ul><h2>Build from Source</h2><p>Clone the repository:</p><pre><code class="language-bash">git clone https://github.com/Yassine-Jemi01/yspm.git
+<html><head></head><body><h1>yspm</h1><p><strong>A small Linux package manager written in Go.</strong></p><p><strong>Current version:</strong> <code inline="">v0.2.0</code><br><strong>Release:</strong> Second release<br><strong>Platform:</strong> Linux x86_64<br><strong>License:</strong> GNU GPL v3.0</p><p><img src="https://fedorabr.org/uploads/editor/0j/mla8q3p1r6hd.jpg" alt="Fedora package management"></p><p><em>Real Fedora DNF package-management output used as contextual imagery. This is not a yspm screenshot.</em></p><hr><h2>Table of Contents</h2><ul><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#goals">Goals</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#project-status">Project Status</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#installation">Installation</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#first-use">First Use</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#commands">Commands</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#package-format">Package Format</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#package-types">Package Types</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#versions">Versions</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#dependencies">Dependencies</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#repository">Repository</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#stable-release-model">Stable Release Model</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#external-upstream-packages">External Upstream Packages</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#security">Security</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#security-limitations">Security Limitations</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#architecture">Architecture</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#transaction-flow">Transaction Flow</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#background-transactions">Background Transactions</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#local-repository-testing">Local Repository Testing</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#development">Development</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#troubleshooting">Troubleshooting</a></p></li><li><p><a href="https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#references">References</a></p></li></ul><hr><h1>Goals</h1><p>yspm is designed around a few practical goals:</p><ul><li><p>A small and predictable CLI</p></li><li><p>Dependency-aware package installation</p></li><li><p>Multi-package transactions</p></li><li><p>Stable numbered repository releases</p></li><li><p>Version constraints</p></li><li><p>Package conflict detection</p></li><li><p>File ownership tracking</p></li><li><p>SHA-256 verification</p></li><li><p>Local package caching</p></li><li><p>Safe staging and rollback</p></li><li><p>Explicit and automatic package tracking</p></li><li><p>Background package operations</p></li><li><p>A simple Go codebase</p></li><li><p>Clear separation between repository metadata and installed package state</p></li></ul><p>The goal is not to reproduce every feature of a mature distribution package manager immediately.</p><p>The goal is to build a package manager that is understandable, usable, and extensible enough to become a foundation for a future Linux distribution.</p><hr><h1>Project Status</h1><p><code inline="">v0.2.0</code> is the second release of yspm.</p><p>The first release established the basic repository and package-management workflow.</p><p><code inline="">v0.2.0</code> expands that foundation with:</p><ul><li><p>Dependency resolution</p></li><li><p>Version constraints</p></li><li><p>Alternative dependencies</p></li><li><p>Multi-package transactions</p></li><li><p>Parallel downloads</p></li><li><p>Package caching</p></li><li><p>SHA-256 verification</p></li><li><p>Transaction locking</p></li><li><p>Staging</p></li><li><p>Rollback handling</p></li><li><p>File ownership tracking</p></li><li><p>Conflict detection</p></li><li><p>Explicit/automatic installation tracking</p></li><li><p><code inline="">autoremove</code></p></li><li><p>Dependency inspection</p></li><li><p>Background transactions</p></li><li><p>Transaction history</p></li><li><p>Upgrade detection</p></li><li><p>Stable-release protection</p></li><li><p>Local consistency checks</p></li><li><p>Optional Ed25519 repository signature verification</p></li><li><p>Executable integration</p></li><li><p>Desktop application integration</p></li></ul><p>Repository administration and package building remain separate concerns.</p><hr><h1>Installation</h1><h2>Requirements</h2><ul><li><p>Linux</p></li><li><p>x86_64</p></li><li><p>Go 1.23 or newer when building from source</p></li></ul><h2>Build from Source</h2><p>Clone the repository:</p><pre><code class="language-bash">git clone https://github.com/Yassine-Jemi01/yspm.git
 cd yspm
-</code></pre><p>Build the executable:</p><pre><code class="language-bash">go build -o yspm ./cmd/yspm
+</code></pre><p>Build:</p><pre><code class="language-bash">go build -o yspm ./cmd/yspm
 </code></pre><p>Run:</p><pre><code class="language-bash">./yspm --help
-</code></pre><h2>User-Local Installation</h2><p>Install the executable into the user's local binary directory:</p><pre><code class="language-bash">mkdir -p ~/.local/bin
+</code></pre><h2>User-Local Installation</h2><p>Install the executable:</p><pre><code class="language-bash">mkdir -p ~/.local/bin
 cp yspm ~/.local/bin/
-</code></pre><p>Make sure <code inline="">~/.local/bin</code> is included in <code inline="">PATH</code>.</p><p>Check:</p><pre><code class="language-bash">echo "$PATH"
-</code></pre><p>Then verify the installation:</p><pre><code class="language-bash">yspm --help
+</code></pre><p>Make sure <code inline="">~/.local/bin</code> is in <code inline="">PATH</code>.</p><p>Check:</p><pre><code class="language-bash">echo "$PATH"
+</code></pre><p>Then:</p><pre><code class="language-bash">yspm --help
 </code></pre><hr><h1>First Use</h1><p>Refresh repository metadata:</p><pre><code class="language-bash">yspm update
-</code></pre><p>Search for a package:</p><pre><code class="language-bash">yspm search firefox
-</code></pre><p>Inspect package metadata:</p><pre><code class="language-bash">yspm info firefox
+</code></pre><p>Search for packages:</p><pre><code class="language-bash">yspm search firefox
+</code></pre><p>Inspect a package:</p><pre><code class="language-bash">yspm info firefox
 </code></pre><p>Install a package:</p><pre><code class="language-bash">yspm install firefox
+</code></pre><p>Install several packages together:</p><pre><code class="language-bash">yspm install firefox brave git vscode
 </code></pre><p>List installed packages:</p><pre><code class="language-bash">yspm list
-</code></pre><p>Upgrade installed packages:</p><pre><code class="language-bash">yspm upgrade
+</code></pre><p>Check available upgrades:</p><pre><code class="language-bash">yspm list --upgradable
+</code></pre><p>Upgrade packages:</p><pre><code class="language-bash">yspm upgrade
 </code></pre><p>Remove a package:</p><pre><code class="language-bash">yspm remove firefox
-</code></pre><hr><h1>Commands</h1><h2><code inline="">update</code></h2><p>Refresh repository metadata for the currently selected stable release.</p><pre><code class="language-bash">yspm update
-</code></pre><p><code inline="">update</code> refreshes repository information.</p><p>It does <strong>not</strong> install packages or upgrade installed packages.</p><hr><h2><code inline="">search</code></h2><p>Search package names and descriptions.</p><pre><code class="language-bash">yspm search firefox
+</code></pre><hr><h1>Commands</h1><h2><code inline="">update</code></h2><p>Refresh repository metadata:</p><pre><code class="language-bash">yspm update
+</code></pre><p><code inline="">update</code> refreshes the currently selected stable repository.</p><p>It does not install or upgrade packages by itself.</p><hr><h2><code inline="">search</code></h2><p>Search package names and descriptions:</p><pre><code class="language-bash">yspm search firefox
 yspm search browser
 yspm search editor
-</code></pre><p>Search operates on repository metadata and does not require downloading the package itself.</p><hr><h2><code inline="">info</code></h2><p>Display package metadata:</p><pre><code class="language-bash">yspm info firefox
-</code></pre><p>Information may include:</p><ul><li><p>Name</p></li><li><p>Version</p></li><li><p>Description</p></li><li><p>Architecture</p></li><li><p>Package type</p></li><li><p>License</p></li><li><p>Dependencies</p></li><li><p>Size</p></li><li><p>SHA-256 checksum</p></li></ul><hr><h2><code inline="">install</code></h2><p>Install a package and its dependencies.</p><pre><code class="language-bash">yspm install ripgrep
-</code></pre><p>If a package depends on other packages, yspm resolves and installs those dependencies first.</p><p>For example:</p><pre><code class="language-bash">yspm install devkit
-</code></pre><p>may install:</p><pre><code class="language-text">ripgrep
-fzf
-bat
-eza
-devkit
-</code></pre><p>Installation includes:</p><ol><li><p>Repository lookup</p></li><li><p>Dependency resolution</p></li><li><p>Package retrieval</p></li><li><p>SHA-256 verification</p></li><li><p>Temporary extraction</p></li><li><p>Installation</p></li><li><p>Local state update</p></li></ol><hr><h2><code inline="">list</code></h2><p>List installed packages:</p><pre><code class="language-bash">yspm list
-</code></pre><hr><h2><code inline="">upgrade</code></h2><p>Upgrade installed packages within the currently selected stable release:</p><pre><code class="language-bash">yspm upgrade
-</code></pre><p><code inline="">upgrade</code> only considers package versions available inside the selected repository release.</p><p>It does not silently move the system to another repository release.</p><hr><h2><code inline="">remove</code></h2><p>Remove an installed package:</p><pre><code class="language-bash">yspm remove ripgrep
-</code></pre><p>yspm prevents removal when another installed package still depends on the requested package.</p><p>This prevents installed dependency relationships from being broken accidentally.</p><hr><h1>Package Format</h1><p>yspm separates package metadata from package contents.</p><p>Repository metadata provides enough information for yspm to search, inspect, resolve, download, and verify packages.</p><h2>Example</h2><p>A package entry can contain:</p><pre><code class="language-json">{
+</code></pre><p>The search operates on repository metadata.</p><hr><h2><code inline="">info</code></h2><p>Display package metadata:</p><pre><code class="language-bash">yspm info firefox
+</code></pre><p>Information can include:</p><ul><li><p>Name</p></li><li><p>Version</p></li><li><p>Revision</p></li><li><p>Description</p></li><li><p>Architecture</p></li><li><p>Package type</p></li><li><p>License</p></li><li><p>Dependencies</p></li><li><p>Recommends</p></li><li><p>Suggests</p></li><li><p>Conflicts</p></li><li><p>Provides</p></li><li><p>Replaces</p></li><li><p>Size</p></li><li><p>SHA-256 checksum</p></li><li><p>Homepage</p></li><li><p>Download URL</p></li></ul><hr><h2><code inline="">install</code></h2><p>Install one or more packages:</p><pre><code class="language-bash">yspm install firefox
+</code></pre><p>Multiple packages can be resolved as one transaction:</p><pre><code class="language-bash">yspm install firefox brave git vscode
+</code></pre><p>The general installation process is:</p><pre><code class="language-text">repository lookup
+        ↓
+dependency resolution
+        ↓
+transaction plan
+        ↓
+parallel downloads
+        ↓
+SHA-256 verification
+        ↓
+staging
+        ↓
+conflict validation
+        ↓
+commit
+        ↓
+database update
+</code></pre><hr><h2><code inline="">remove</code></h2><p>Remove installed packages:</p><pre><code class="language-bash">yspm remove firefox
+</code></pre><p>Multiple packages can be specified:</p><pre><code class="language-bash">yspm remove firefox brave
+</code></pre><p>yspm checks installed dependencies before removal so a package cannot be removed while another installed package still requires it.</p><hr><h2><code inline="">autoremove</code></h2><p>Remove automatically installed packages that are no longer required:</p><pre><code class="language-bash">yspm autoremove
+</code></pre><p>Packages explicitly requested by the user are protected from automatic removal.</p><hr><h2><code inline="">list</code></h2><p>List installed packages:</p><pre><code class="language-bash">yspm list
+</code></pre><p>Show only packages with available upgrades:</p><pre><code class="language-bash">yspm list --upgradable
+</code></pre><p>Show explicitly installed packages:</p><pre><code class="language-bash">yspm list --explicit
+</code></pre><hr><h2><code inline="">depends</code></h2><p>Show the dependency tree:</p><pre><code class="language-bash">yspm depends firefox
+</code></pre><hr><h2><code inline="">why</code></h2><p>Explain why an installed package is required:</p><pre><code class="language-bash">yspm why ripgrep
+</code></pre><p>This is especially useful for automatically installed dependencies.</p><hr><h2><code inline="">explain</code></h2><p>Explain dependency metadata and resolution:</p><pre><code class="language-bash">yspm explain firefox
+</code></pre><hr><h2><code inline="">upgrade</code></h2><p>Upgrade packages within the current stable repository release:</p><pre><code class="language-bash">yspm upgrade
+</code></pre><p>The operation does not silently switch the system to another repository release.</p><hr><h2><code inline="">clean</code></h2><p>Remove cached package archives:</p><pre><code class="language-bash">yspm clean
+</code></pre><hr><h2><code inline="">check</code></h2><p>Check installed package state:</p><pre><code class="language-bash">yspm check
+</code></pre><p>The check can detect missing installation directories, missing owned files, and missing executable links.</p><hr><h2><code inline="">history</code></h2><p>Show transaction history:</p><pre><code class="language-bash">yspm history
+</code></pre><hr><h2><code inline="">transaction</code></h2><p>Inspect a transaction by ID:</p><pre><code class="language-bash">yspm transaction &lt;id&gt;
+</code></pre><hr><h2><code inline="">release</code></h2><p>Show the selected stable repository release:</p><pre><code class="language-bash">yspm release
+</code></pre><hr><h1>Package Format</h1><p>Repository metadata is separated from package contents.</p><p>The repository index provides the information required to search, inspect, resolve, download, and verify packages.</p><p>A package entry can contain fields such as:</p><pre><code class="language-json">{
   "name": "ripgrep",
   "version": "15.2.0",
+  "revision": 1,
   "description": "Line-oriented search tool",
   "os": "linux",
   "architecture": "x86_64",
   "kind": "binary",
+  "format": "tar.gz",
   "license": "MIT OR Unlicense",
   "size": 1234567,
   "url": "packages/ripgrep/ripgrep-15.2.0.tar.gz",
   "sha256": "64-character-hex-string",
-  "dependencies": []
+  "dependencies": [],
+  "recommends": [],
+  "suggests": [],
+  "conflicts": [],
+  "provides": [],
+  "replaces": [],
+  "entry": "ripgrep",
+  "command": "rg",
+  "desktop": false,
+  "homepage": "https://example.org"
 }
-</code></pre><h2>Metadata Fields</h2>
+</code></pre><h2>Metadata</h2><p>Supported package metadata includes:</p>
 Field | Description
 -- | --
 name | Package name
 version | Package version
-description | Short package description
+revision | Repository/package revision
+description | Package description
 os | Target operating system
 architecture | Target CPU architecture
 kind | Package type
+format | Archive format
 license | Software license
-size | Package size in bytes
-url | Package location
+maintainer | Package maintainer
+size | Package size
+url | Package download location
 sha256 | Expected SHA-256 checksum
-dependencies | Required package names
+dependencies | Required dependencies
+recommends | Recommended packages
+suggests | Suggested packages
+conflicts | Conflicting packages
+provides | Virtual capabilities provided
+replaces | Packages that may be replaced
+entry | Executable entry
+command | Command name
+desktop | Whether desktop integration is used
+desktop_name | Desktop application name
+categories | Desktop categories
+homepage | Project homepage
 
-<p>The exact fields used by a package depend on its type and repository metadata.</p><hr><h1>Package Types</h1><h2><code inline="">binary</code></h2><p>Command-line software distributed as an archive.</p><p>Examples include:</p><pre><code class="language-text">ripgrep
+<hr><h1>Package Types</h1><h2><code inline="">binary</code></h2><p>Command-line software distributed as an archive.</p><p>Examples:</p><pre><code class="language-text">ripgrep
 fzf
 fd
 bat
-zoxide
-lazygit
-delta
 eza
-</code></pre><hr><h2><code inline="">app</code></h2><p>Graphical applications distributed using their upstream archive.</p><p>Examples include:</p><pre><code class="language-text">Firefox
+curl
+wget
+</code></pre><hr><h2><code inline="">app</code></h2><p>Graphical applications distributed using an upstream archive.</p><p>Examples can include:</p><pre><code class="language-text">Firefox
 Brave
 Visual Studio Code
-</code></pre><hr><h2><code inline="">appimage</code></h2><p>Applications distributed as a single AppImage file.</p><p>Example:</p><pre><code class="language-text">Obsidian
-</code></pre><hr><h2><code inline="">meta</code></h2><p>A meta package contains no application files.</p><p>It only declares dependencies.</p><p>Example:</p><pre><code class="language-json">{
+</code></pre><hr><h2><code inline="">appimage</code></h2><p>Applications distributed as a single AppImage:</p><pre><code class="language-text">Obsidian
+</code></pre><hr><h2><code inline="">meta</code></h2><p>A meta package contains no application payload.</p><p>It only declares dependencies.</p><p>Example:</p><pre><code class="language-json">{
   "name": "devkit",
   "version": "1.0.0",
   "kind": "meta",
@@ -86,210 +129,292 @@ Visual Studio Code
     "eza"
   ]
 }
-</code></pre><p>Meta packages are useful for defining groups of packages without shipping application files themselves.</p><hr><h1>Versions</h1><p>Package versions are explicit.</p><p>For example:</p><pre><code class="language-text">ripgrep 15.2.0
+</code></pre><p>Meta packages can be used to define useful groups of software.</p><hr><h2><code inline="">system</code></h2><p><code inline="">system</code> is reserved for future native distribution packages.</p><p>The long-term purpose is to allow yspm to manage packages built against the distribution's own shared libraries and stable ABI.</p><hr><h1>Versions</h1><p>Package versions are explicit.</p><p>Example:</p><pre><code class="language-text">ripgrep 15.2.0
 ripgrep 15.2.1
 ripgrep 15.3.0
-</code></pre><p>The repository maintainer determines which versions are included in each stable repository release.</p><p>A package may receive a newer version while the system remains on the same stable repository release.</p><hr><h1>Dependencies</h1><p>Packages can declare dependencies by package name.</p><p>For example:</p><pre><code class="language-json">{
-  "name": "devkit",
-  "dependencies": [
-    "ripgrep",
-    "fzf",
-    "bat",
-    "eza"
-  ]
-}
-</code></pre><p>When installing <code inline="">devkit</code>, yspm resolves its dependencies before installing the requested package.</p><p>Dependencies can also contain their own dependencies.</p><p>The dependency graph is resolved recursively.</p><p>Circular dependencies are rejected.</p><p>Example:</p><pre><code class="language-text">A → B
-B → C
-C → A
-</code></pre><p>This type of dependency cycle cannot be resolved normally.</p><hr><h1>Repository</h1><p>yspm uses numbered stable repository releases.</p><p>A repository can be organized like this:</p><pre><code class="language-text">repo/
+</code></pre><p>A package can also have a repository revision:</p><pre><code class="language-text">version: 1.2.3
+revision: 2
+</code></pre><p>This allows a distribution to rebuild or patch the same upstream version without pretending that the upstream project released a new version.</p><p>The repository maintainer controls which versions and revisions belong to each stable release.</p><hr><h1>Dependencies</h1><p>Dependencies are resolved before an installation transaction modifies package state.</p><p>Simple dependency:</p><pre><code class="language-text">ripgrep
+</code></pre><p>Version constraints:</p><pre><code class="language-text">openssl&gt;=3.0
+foo=1.2
+lib&lt;2.0
+foo&lt;=1.9
+foo!=1.5
+</code></pre><p>Alternative dependencies:</p><pre><code class="language-text">editor|editor-bin
+</code></pre><p>Package relationships can also declare:</p><pre><code class="language-text">Conflicts
+Provides
+Replaces
+Recommends
+Suggests
+</code></pre><p>The dependency graph is resolved recursively.</p><p>Example:</p><pre><code class="language-text">A
+└── B
+    └── C
+</code></pre><p>Circular dependency graphs are rejected when they cannot be resolved safely.</p><p>Before installation, yspm attempts to produce a complete transaction plan rather than changing installed state package by package.</p><hr><h1>Repository</h1><p>yspm uses numbered stable repository releases.</p><p>The repository can be organized as:</p><pre><code class="language-text">repo/
 └── releases/
     ├── 1/
     │   └── index.json
     └── 2/
         └── index.json
-</code></pre><p><code inline="">v0.1.0</code> uses repository release <code inline="">1</code>.</p><p>Each numbered release represents a stable package catalog.</p><hr><h2><code inline="">index.json</code></h2><p>The repository index contains the package catalog for a release.</p><p>It provides metadata required for commands such as:</p><pre><code class="language-bash">yspm search firefox
+</code></pre><p>The current official repository uses <strong>release 1</strong>.</p><p>The yspm application version and repository release are separate concepts:</p><pre><code class="language-text">yspm application:   v0.2.0
+repository release: 1
+</code></pre><hr><h2><code inline="">index.json</code></h2><p>The repository index contains the package catalog for a release.</p><p>It provides metadata required for commands such as:</p><pre><code class="language-bash">yspm search firefox
 yspm info firefox
-</code></pre><p>without downloading the actual package first.</p><p>The index may contain:</p><ul><li><p>Package names</p></li><li><p>Versions</p></li><li><p>Descriptions</p></li><li><p>Package types</p></li><li><p>Architectures</p></li><li><p>Dependencies</p></li><li><p>Download locations</p></li><li><p>Package sizes</p></li><li><p>SHA-256 checksums</p></li></ul><hr><h1>Stable Release Model</h1><p>yspm follows a <strong>stable-release model</strong> rather than a rolling-release model.</p><p>Repository releases are numbered:</p><pre><code class="language-text">Release 1
+</code></pre><p>without downloading package archives.</p><hr><h1>Stable Release Model</h1><p>yspm follows a <strong>stable-release model</strong> rather than a rolling-release model.</p><p>Repository releases are numbered:</p><pre><code class="language-text">Release 1
 Release 2
 Release 3
-</code></pre><p>A system remains attached to its selected release until an explicit release transition is performed.</p><p>For example:</p><pre><code class="language-text">Release 1
+</code></pre><p>A system remains attached to its selected release.</p><p>For example:</p><pre><code class="language-text">Release 1
 </code></pre><p>Running:</p><pre><code class="language-bash">yspm update
 </code></pre><p>refreshes metadata for Release 1.</p><p>Running:</p><pre><code class="language-bash">yspm upgrade
-</code></pre><p>updates packages available inside Release 1.</p><p>The system does not silently jump from:</p><pre><code class="language-text">Release 1 → Release 2
-</code></pre><hr><h2>Package Updates Inside a Release</h2><p>Packages can receive updates while remaining inside the same stable release.</p><p>Example:</p><pre><code class="language-text">Release 1
+</code></pre><p>updates packages available inside Release 1.</p><p>The system does not silently change:</p><pre><code class="language-text">Release 1 → Release 2
+</code></pre><p>A future release migration can be introduced as an explicit operation.</p><hr><h2>Package Updates Inside a Release</h2><p>Packages can receive updates while remaining inside the same stable release.</p><p>Example:</p><pre><code class="language-text">Release 1
 
 ripgrep 15.2.0
      ↓
 ripgrep 15.2.1
      ↓
 ripgrep 15.3.0
-</code></pre><p>The repository maintainer controls which package versions enter the stable release.</p><p>This allows packages to receive updates without automatically moving the entire system to another repository snapshot.</p><hr><h2><code inline="">update</code> vs <code inline="">upgrade</code></h2><h3><code inline="">update</code></h3><pre><code class="language-bash">yspm update
-</code></pre><p>Refreshes repository metadata.</p><h3><code inline="">upgrade</code></h3><pre><code class="language-bash">yspm upgrade
-</code></pre><p>Updates installed packages using versions available inside the selected release.</p><p>Neither operation changes the selected stable repository release.</p><hr><h2>Future Release Transitions</h2><p>A future version of yspm may provide an explicit operation such as:</p><pre><code class="language-bash">yspm release upgrade 2
-</code></pre><p>The exact interface is intentionally not part of <code inline="">v0.1.0</code>.</p><p>A future release transition may perform additional validation before changing the repository release used by the system.</p><hr><h1>External Upstream Packages</h1><p>Large applications can point directly to official upstream download locations instead of storing their binaries inside the yspm repository.</p><p>For example, repository metadata may reference an upstream package URL:</p><pre><code class="language-json">{
+</code></pre><p>The repository maintainer decides which package versions and revisions enter the stable release.</p><hr><h1>External Upstream Packages</h1><p>Large applications can reference official upstream download locations rather than storing package archives directly inside the repository.</p><p>Example:</p><pre><code class="language-json">{
   "name": "example-app",
+  "version": "1.0.0",
   "url": "https://example.org/releases/example.tar.gz"
 }
-</code></pre><p>This keeps the repository smaller while allowing yspm to manage package metadata and verification.</p><p>External package downloads are still expected to be verified against the SHA-256 checksum stored in repository metadata.</p><hr><h1>Security</h1><p>Package managers execute software downloaded from external sources, so package integrity is a core requirement.</p><p>yspm uses several checks to reduce the risk of installing corrupted or incorrectly retrieved packages.</p><hr><h2>SHA-256 Verification</h2><p>Every installable non-meta package is expected to provide a SHA-256 checksum.</p><p>The installation process is conceptually:</p><pre><code class="language-text">download
+</code></pre><p>This keeps repository metadata small while allowing yspm to manage:</p><ul><li><p>package identity</p></li><li><p>version information</p></li><li><p>dependency metadata</p></li><li><p>download locations</p></li><li><p>checksums</p></li><li><p>installation state</p></li></ul><p>External downloads are still expected to be verified against repository metadata.</p><hr><h1>Security</h1><p>Package managers handle software downloaded from external sources, so package integrity and transaction safety are important parts of yspm.</p><h2>SHA-256 Verification</h2><p>Every installable non-meta package is expected to provide a valid SHA-256 checksum.</p><p>The process is:</p><pre><code class="language-text">download
    ↓
 calculate SHA-256
    ↓
-compare with repository metadata
+compare against metadata
    ↓
 match?
- ┌─┴───────────────┐
-yes                no
- ↓                  ↓
-continue           reject
-</code></pre><p>If the calculated checksum does not match the repository metadata, installation stops.</p><p>This protects against corrupted or altered package contents.</p><hr><h2>Cache Verification</h2><p>Packages stored in the local cache are not automatically trusted.</p><p>Before a cached package is reused, yspm can verify its SHA-256 checksum against repository metadata.</p><p>If the cached file does not match the expected checksum, it must not be treated as a valid package.</p><hr><h2>Archive Safety</h2><p>Package archives must not be able to write files outside their intended installation directory.</p><p>During extraction, archive paths are validated so that paths escaping the intended directory are rejected.</p><p>For example:</p><pre><code class="language-text">../../etc/passwd
-</code></pre><p>must not be allowed to escape the intended extraction location.</p><hr><h2>Stable Release Protection</h2><p>The selected stable repository release acts as an additional boundary.</p><p><code inline="">upgrade</code> only considers packages from the currently selected release.</p><p>A newer repository release is not selected automatically merely because it exists.</p><hr><h1>Security Limitations</h1><p>The first release does not yet implement:</p><ul><li><p>Repository signing</p></li><li><p>Package signatures</p></li><li><p>TUF-style metadata</p></li><li><p>Transparency logs</p></li><li><p>Sandboxed package installation</p></li></ul><p>SHA-256 provides file-integrity verification.</p><p>It does <strong>not</strong> prove the identity of the publisher by itself.</p><p>Cryptographic repository signing and stronger trust models are possible areas for future releases.</p><hr><h1>Architecture</h1><p>yspm is divided into small internal components.</p><pre><code class="language-text">cmd/yspm
-    |
-    v
+ ┌─┴────────────┐
+yes             no
+ ↓               ↓
+continue        reject
+</code></pre><p>A checksum mismatch stops the installation.</p><hr><h2>Cache Verification</h2><p>Cached package archives are not automatically trusted.</p><p>Before reuse, yspm can verify the cached archive against its expected checksum.</p><p>An invalid cached archive is discarded and downloaded again.</p><hr><h2>Archive Safety</h2><p>Archive paths are validated before files are extracted.</p><p>Paths attempting to escape the intended staging directory are rejected.</p><p>For example:</p><pre><code class="language-text">../../etc/passwd
+</code></pre><p>must not be able to write outside the package's extraction area.</p><hr><h2>File Conflict Detection</h2><p>The package database tracks file ownership.</p><p>If one installed package owns a path and another package attempts to claim it without an explicit replacement relationship, the transaction is rejected.</p><hr><h2>Transaction Locking</h2><p>Only one transaction can modify package state at a time.</p><p>This prevents concurrent package operations from corrupting the local package database.</p><hr><h2>Repository Signatures</h2><p>yspm supports optional detached Ed25519 verification for repository metadata.</p><p>Configuration:</p><pre><code class="language-text">YSPM_REQUIRE_SIGNATURES=1
+YSPM_REPOSITORY_SIGNATURE=&lt;signature URL or path&gt;
+YSPM_REPOSITORY_PUBLIC_KEY=&lt;hex or base64 Ed25519 public key&gt;
+</code></pre><p>SHA-256 verifies package content integrity.</p><p>Ed25519 signatures can additionally authenticate repository metadata when the trusted public key is known.</p><hr><h1>Security Limitations</h1><p><code inline="">v0.2.0</code> does not yet implement every feature expected from a production distribution repository.</p><p>Areas that remain future work include:</p><ul><li><p>Mandatory repository signatures by default</p></li><li><p>Per-package cryptographic signatures</p></li><li><p>TUF-style metadata</p></li><li><p>Transparency logs</p></li><li><p>Key rotation and revocation infrastructure</p></li><li><p>Reproducible-build verification</p></li><li><p>Sandboxed package installation</p></li><li><p>Full native system package handling</p></li></ul><p>SHA-256 alone does not prove the identity of the publisher.</p><p>The project documents these limitations explicitly rather than treating checksum verification as a complete trust model.</p><hr><h1>Architecture</h1><p>The current project is divided into small internal components:</p><pre><code class="language-text">cmd/yspm
+   |
+   v
 manager
-    |
-    +---- repo
-    |
-    +---- store
-    |
-    +---- config
-    |
-    +---- model
-</code></pre><p>The architecture separates user-facing command handling from package-management logic and local state.</p><hr><h2>CLI</h2><p>The executable entry point lives in:</p><pre><code class="language-text">cmd/yspm
-</code></pre><p>It handles user-facing command dispatch and argument processing.</p><p>The CLI delegates package operations to the manager layer.</p><hr><h2>Manager</h2><p>The manager layer coordinates package-management operations such as:</p><ul><li><p>Search</p></li><li><p>Install</p></li><li><p>Remove</p></li><li><p>Upgrade</p></li><li><p>List</p></li><li><p>Package information</p></li><li><p>Dependency resolution</p></li></ul><p>The manager acts as the central coordinator between the CLI and lower-level components.</p><hr><h2>Repository</h2><p>The repository layer handles:</p><ul><li><p>Loading package metadata</p></li><li><p>Refreshing repository data</p></li><li><p>Looking up packages</p></li><li><p>Selecting the stable repository release</p></li><li><p>Accessing package information</p></li></ul><hr><h2>Store</h2><p>The store layer manages local state.</p><p>Typical paths include:</p><pre><code class="language-text">~/.cache/yspm/
+   |
+   +---- repo
+   |
+   +---- store
+   |
+   +---- config
+   |
+   +---- model
+</code></pre><h2>CLI</h2><p>The executable entry point is:</p><pre><code class="language-text">cmd/yspm/main.go
+</code></pre><p>The CLI handles:</p><ul><li><p>command dispatch</p></li><li><p>arguments</p></li><li><p>command flags</p></li><li><p>user-facing output</p></li></ul><p>Package-management logic is delegated to the manager.</p><hr><h2>Manager</h2><p>The manager coordinates:</p><ul><li><p>repository access</p></li><li><p>dependency resolution</p></li><li><p>installs</p></li><li><p>removals</p></li><li><p>upgrades</p></li><li><p>package searches</p></li><li><p>package information</p></li><li><p>transactions</p></li><li><p>background operations</p></li></ul><hr><h2>Repository</h2><p>The repository layer handles:</p><ul><li><p>repository index loading</p></li><li><p>metadata caching</p></li><li><p>package lookup support</p></li><li><p>downloads</p></li><li><p>SHA-256 verification</p></li><li><p>archive extraction</p></li><li><p>executable discovery</p></li><li><p>archive path safety</p></li><li><p>stable repository validation</p></li></ul><p>Current repository code lives under:</p><pre><code class="language-text">internal/repo/
+</code></pre><hr><h2>Store</h2><p>The store manages local package state.</p><p>It records information such as:</p><pre><code class="language-text">stable release
+installed packages
+versions
+revisions
+dependencies
+install reason
+owned files
+checksums
+installation timestamps
+transaction history
+</code></pre><p>The current database format is JSON so the state remains easy to inspect while the project is still small.</p><hr><h2>Config</h2><p>The configuration layer handles:</p><ul><li><p>repository selection</p></li><li><p>cache location</p></li><li><p>package database location</p></li><li><p>executable directory</p></li><li><p>desktop application directory</p></li><li><p>signature configuration</p></li></ul><p>Environment variables include:</p><pre><code class="language-text">YSPM_REPOSITORY
+YSPM_DATA_DIR
+YSPM_CACHE_DIR
+YSPM_BIN_DIR
+YSPM_APPLICATIONS_DIR
+YSPM_REQUIRE_SIGNATURES
+YSPM_REPOSITORY_SIGNATURE
+YSPM_REPOSITORY_PUBLIC_KEY
+</code></pre><hr><h2>Model</h2><p>The model package defines structures representing:</p><ul><li><p>packages</p></li><li><p>dependencies</p></li><li><p>repository indexes</p></li><li><p>installed packages</p></li><li><p>transactions</p></li></ul><hr><h1>Transaction Flow</h1><p>A package-changing transaction follows this general process:</p><pre><code class="language-text">requested packages
+        ↓
+dependency resolution
+        ↓
+transaction plan
+        ↓
+parallel downloads
+        ↓
+SHA-256 verification
+        ↓
+temporary staging
+        ↓
+file/conflict validation
+        ↓
+commit
+        ↓
+database update
+</code></pre><p>The key design principle is:</p><p><strong>resolve and validate before mutation.</strong></p><p>The transaction engine also uses a state lock to prevent simultaneous package database modifications.</p><p>If a commit or database update fails, rollback logic restores changes made during the transaction.</p><hr><h1>Background Transactions</h1><p>Long-running operations can run in the background:</p><pre><code class="language-bash">yspm install firefox vscode --background
+</code></pre><p>or:</p><pre><code class="language-bash">yspm upgrade --background
+</code></pre><p>The command creates a transaction ID:</p><pre><code class="language-text">Transaction 9c1a2b3c4d5e started in background.
+</code></pre><p>Inspect it:</p><pre><code class="language-bash">yspm transaction 9c1a2b3c4d5e
+</code></pre><p>View transaction history:</p><pre><code class="language-bash">yspm history
+</code></pre><p>Background workers use the same transaction engine as foreground operations.</p><hr><h1>Installation Paths</h1><p>Default user-local paths include:</p><pre><code class="language-text">~/.cache/yspm/
 ~/.local/share/yspm/
 ~/.local/bin/
-</code></pre><p>The cache stores downloaded package files.</p><p>The local data directory stores yspm state such as installed-package information.</p><p>The local binary directory can contain links to installed executable files.</p><hr><h2>Config</h2><p>The configuration layer handles local configuration and repository selection.</p><p>This keeps configuration concerns separate from package-management logic.</p><hr><h2>Model</h2><p>The model layer defines package metadata and related structures.</p><p>Keeping models separate from command handling makes the code easier to test and maintain.</p><hr><h1>Installation Flow</h1><p>A simplified installation flow is:</p><pre><code class="language-text">package request
-      ↓
-repository lookup
-      ↓
-dependency resolution
-      ↓
-cache / download
-      ↓
-SHA-256 verification
-      ↓
-temporary staging
-      ↓
-installation
-      ↓
-database update
-</code></pre><p>The design intentionally separates these stages so a failed download or integrity check does not immediately become an installed package.</p><p>Temporary staging also provides a controlled location for validating package contents before they are moved into their final installation location.</p><hr><h1>Local Repository Testing</h1><p>For development and testing, a local repository index can be selected with:</p><pre><code class="language-bash">YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm update
-</code></pre><p>Then test repository operations:</p><pre><code class="language-bash">YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm search firefox
-</code></pre><p>This allows development against a local repository without changing the normal repository configuration.</p><hr><h1>Development</h1><h2>Source Tree</h2><p>The project is organized approximately as:</p><pre><code class="language-text">yspm/
+~/.local/share/applications/
+</code></pre><p>The cache contains repository metadata and downloaded packages.</p><p>The data directory contains package state and transaction information.</p><p>Executable links can be placed under:</p><pre><code class="language-text">~/.local/bin/
+</code></pre><p>GUI applications can receive desktop integration under:</p><pre><code class="language-text">~/.local/share/applications/
+</code></pre><hr><h1>Local Repository Testing</h1><p>For development, use a local repository index:</p><pre><code class="language-bash">YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm update
+</code></pre><p>Search it:</p><pre><code class="language-bash">YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm search firefox
+</code></pre><p>Dedicated state directories can also be used to isolate tests:</p><pre><code class="language-text">YSPM_DATA_DIR
+YSPM_CACHE_DIR
+YSPM_BIN_DIR
+YSPM_APPLICATIONS_DIR
+</code></pre><p>This makes it possible to test yspm without modifying the normal host package state.</p><hr><h1>Development</h1><h2>Source Tree</h2><p>The current source tree is approximately:</p><pre><code class="language-text">yspm/
 ├── cmd/
 │   └── yspm/
 │       └── main.go
 ├── internal/
 │   ├── config/
 │   ├── manager/
+│   │   ├── manager.go
+│   │   ├── version.go
+│   │   └── version_test.go
 │   ├── model/
 │   ├── repo/
+│   │   ├── release.go
+│   │   ├── repo.go
+│   │   └── repo_test.go
 │   └── store/
 ├── repo/
 │   └── releases/
 │       └── 1/
 │           └── index.json
+├── docs/
+│   ├── ARCHITECTURE.md
+│   └── WIKI.md
 ├── go.mod
 ├── README.md
-└── .gitignore
+└── LICENSE
 </code></pre><hr><h2>Build</h2><pre><code class="language-bash">go build -o yspm ./cmd/yspm
-</code></pre><hr><h2>Tests</h2><p>Run the complete test suite:</p><pre><code class="language-bash">go test ./...
+</code></pre><hr><h2>Tests</h2><p>Run the test suite:</p><pre><code class="language-bash">go test ./...
 </code></pre><hr><h2>Static Analysis</h2><p>Run:</p><pre><code class="language-bash">go vet ./...
-</code></pre><hr><h2>Local Repository</h2><p>Use a local repository index while developing:</p><pre><code class="language-bash">YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm update
-</code></pre><p>Then:</p><pre><code class="language-bash">YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm search firefox
-</code></pre><hr><h2>Development Principles</h2><p>The project favors:</p><ul><li><p>Small components</p></li><li><p>Clear errors</p></li><li><p>Standard-library solutions where practical</p></li><li><p>Explicit security checks</p></li><li><p>Tests around package-management behavior</p></li><li><p>Minimal unnecessary complexity</p></li><li><p>Separation of concerns</p></li><li><p>Predictable behavior</p></li></ul><p>The goal is not to reproduce the full complexity of a distribution package manager.</p><p>The goal is to build a small package manager that is understandable, usable, and extensible.</p><hr><h1>Troubleshooting</h1><h2><code inline="">yspm: command not found</code></h2><p>Make sure the executable is installed in a directory included in <code inline="">PATH</code>.</p><p>For a user-local installation:</p><pre><code class="language-bash">mkdir -p ~/.local/bin
+</code></pre><hr><h2>Development Principles</h2><p>The project favors:</p><ul><li><p>Small components</p></li><li><p>Clear errors</p></li><li><p>Standard-library solutions where practical</p></li><li><p>Explicit security checks</p></li><li><p>Tests around package-management behavior</p></li><li><p>Predictable behavior</p></li><li><p>Minimal unnecessary complexity</p></li><li><p>Separation of concerns</p></li></ul><hr><h1>Troubleshooting</h1><h2><code inline="">yspm: command not found</code></h2><p>Make sure the executable is installed in a directory included in <code inline="">PATH</code>.</p><p>For a user-local installation:</p><pre><code class="language-bash">mkdir -p ~/.local/bin
 cp yspm ~/.local/bin/
 </code></pre><p>Then check:</p><pre><code class="language-bash">echo "$PATH"
-</code></pre><p>You can also run the executable directly:</p><pre><code class="language-bash">./yspm --help
 </code></pre><hr><h2>Package Not Found</h2><p>Refresh repository metadata:</p><pre><code class="language-bash">yspm update
-</code></pre><p>Then search again:</p><pre><code class="language-bash">yspm search &lt;package&gt;
-</code></pre><p>If the package still cannot be found, it may not be included in the currently selected repository release.</p><hr><h2>Repository Update Fails</h2><p>Verify that the configured repository is reachable and that the repository index is valid.</p><p>For local development:</p><pre><code class="language-bash">YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm update
-</code></pre><hr><h2>SHA-256 Checksum Mismatch</h2><p>A checksum mismatch means that the downloaded or cached file does not match the checksum recorded in repository metadata.</p><p>Do not bypass the verification.</p><p>The package should be downloaded again and the repository metadata should be checked.</p><hr><h2>Dependency Cycle Detected</h2><p>A dependency cycle occurs when packages depend on one another in a loop.</p><p>For example:</p><pre><code class="language-text">A → B
-B → C
-C → A
-</code></pre><p>The repository metadata must be corrected before the dependency graph can be resolved.</p><hr><h2>Package Already Installed</h2><p>If yspm reports that a package is already installed, inspect installed packages:</p><pre><code class="language-bash">yspm list
-</code></pre><p>To remove it:</p><pre><code class="language-bash">yspm remove &lt;package&gt;
-</code></pre><p>Then reinstall it if necessary.</p><hr><h2>Package Cannot Be Removed</h2><p>yspm prevents removal when another installed package still depends on it.</p><p>For example:</p><pre><code class="language-text">devkit
-  └── ripgrep
-</code></pre><p>Removing <code inline="">ripgrep</code> while <code inline="">devkit</code> still depends on it would break the dependency relationship.</p><p>Remove or update the dependent package first.</p><hr><h2>Development Checks</h2><p>When debugging a development build, run:</p><pre><code class="language-bash">go test ./...
-go vet ./...
-</code></pre><p>Then rebuild:</p><pre><code class="language-bash">go build -o yspm ./cmd/yspm
-</code></pre><p>For repository-specific testing:</p><pre><code class="language-bash">YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm update
-</code></pre><hr><h1>References</h1><p>The project was informed by studying package-management concepts, documentation, and source code from established projects, including:</p><ul><li><p>Go documentation</p></li><li><p>Debian APT documentation and source</p></li><li><p>Fedora Packaging Guidelines</p></li><li><p>DNF source</p></li><li><p>Arch Linux pacman documentation</p></li></ul><p>These references are used for learning and architectural inspiration.</p><p>yspm is an independent implementation and does not copy their source code.</p><hr><h1>License</h1><p>yspm is distributed under the project's selected open-source license.</p><p>See the repository license file for the complete license text.</p><hr><h1>Final Note</h1><p><code inline="">yspm</code> is intentionally small.</p><p>Its design prioritizes understandable code, explicit behavior, package integrity checks, dependency handling, stable repository releases, and a simple user-facing workflow.</p><p>The project may grow over time, but complexity should only be introduced when it provides a clear benefit to package management.</p></body></html># yspm
+</code></pre><p>Then search:</p><pre><code class="language-bash">yspm search &lt;package&gt;
+</code></pre><p>The package may not exist in the currently selected repository release.</p><hr><h2>Repository Update Fails</h2><p>Check that the repository URL or local index is reachable.</p><p>For local development:</p><pre><code class="language-bash">YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm update
+</code></pre><hr><h2>SHA-256 Checksum Mismatch</h2><p>A checksum mismatch means the downloaded or cached package does not match repository metadata.</p><p>Do not bypass the verification.</p><p>Download the package again and verify that repository metadata is correct.</p><hr><h2>Dependency Resolution Fails</h2><p>Inspect the package:</p><pre><code class="language-bash">yspm explain &lt;package&gt;
+</code></pre><p>Inspect dependencies:</p><pre><code class="language-bash">yspm depends &lt;package&gt;
+</code></pre><p>Possible causes include:</p><ul><li><p>missing dependency</p></li><li><p>unsatisfied version constraint</p></li><li><p>dependency conflict</p></li><li><p>unsupported architecture</p></li><li><p>unsupported operating system</p></li></ul><hr><h2>Package Cannot Be Removed</h2><p>yspm may prevent removal because another installed package depends on it.</p><p>Check:</p><pre><code class="language-bash">yspm why &lt;package&gt;
+</code></pre><hr><h2>Transaction Already Running</h2><p>If another transaction holds the package-state lock, wait for it to finish before starting another package-changing operation.</p><p>For a background operation:</p><pre><code class="language-bash">yspm history
+</code></pre><p>and:</p><pre><code class="language-bash">yspm transaction &lt;id&gt;
+</code></pre><hr><h1>References</h1><p>The project was informed by studying package-management concepts, documentation, and source code from established projects.</p><h3>Go</h3><ul><li><p><a href="https://go.dev/doc/">Go Documentation</a></p></li></ul><h3>Debian</h3><ul><li><p><a href="https://www.debian.org/doc/manuals/debian-reference/ch02">Debian Reference — Package Management</a></p></li><li><p><a href="https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html">Debian Package Basics</a></p></li><li><p><a href="https://wiki.debian.org/DependencyHell">Debian Dependency Hell</a></p></li></ul><h3>Fedora</h3><ul><li><p><a href="https://docs.fedoraproject.org/en-US/packaging-guidelines/">Fedora Packaging Guidelines</a></p></li></ul><h3>DNF</h3><ul><li><p><a href="https://github.com/rpm-software-management/dnf5">DNF5 source</a></p></li></ul><h3>Pacman</h3><ul><li><p><a href="https://man.archlinux.org/man/pacman.8">Pacman manual</a></p></li></ul><p>These references are used for learning and architectural inspiration.</p><p>yspm is an independent implementation and does not copy their source code.</p><hr><h1>Image Sources</h1><p>The images used on this page are real third-party assets:</p><ul><li><p><a href="https://commons.wikimedia.org/wiki/File:Go_Logo_Blue.svg">Go Logo — Wikimedia Commons</a></p></li><li><p><a href="https://commons.wikimedia.org/wiki/File:Tux.svg">Tux — Wikimedia Commons</a></p></li><li><p><a href="https://fedorabr.org/discussion/496/tutorial-atualizando-o-fedora-38-e-39-para-o-fedora-40">Fedora DNF example — Fedora Brasil</a></p></li></ul><p>The project does not claim ownership of these third-party images or trademarks.</p><hr><h1>License</h1><p>yspm is distributed under the <strong>GNU General Public License v3.0</strong>.</p><p>See the repository <code inline="">LICENSE</code> file for the complete license text.</p><hr><h1>Final Note</h1><p><code inline="">yspm</code> is intentionally small.</p><p>The project focuses on:</p><pre><code class="language-text">dependency handling
+      +
+safe transactions
+      +
+package state
+      +
+stable releases
+      +
+package integrity
+</code></pre><p>The architecture is designed to grow toward a real distribution package manager without introducing complexity unless that complexity provides a clear package-management benefit.</p></body></html># yspm
+
+<div align="center">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Go_Logo_Blue.svg" alt="Go" width="220">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg" alt="Tux" width="180">
 
 **A small Linux package manager written in Go.**
 
-**Current version:** `v0.1.0`
-**Release:** First release
+</div>
+
+**Current version:** `v0.2.0`
+**Release:** Second release
 **Platform:** Linux x86_64
+**License:** GNU GPL v3.0
 
-`yspm` is a small, stable-release package manager designed to provide a simple and understandable package-management workflow.
+![Fedora package management](https://fedorabr.org/uploads/editor/0j/mla8q3p1r6hd.jpg)
 
-```text
-yspm update
-yspm search firefox
-yspm info firefox
-yspm install firefox
-yspm list
-yspm upgrade
-yspm remove firefox
-```
+*Real Fedora DNF package-management output used as contextual imagery. This is not a yspm screenshot.*
 
 ---
 
 ## Table of Contents
 
-* [[Goals](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#goals)](#goals)
-* [[Project Status](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#project-status)](#project-status)
-* [[Installation](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#installation)](#installation)
-* [[First Use](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#first-use)](#first-use)
-* [[Commands](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#commands)](#commands)
-* [[Package Format](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#package-format)](#package-format)
-* [[Package Types](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#package-types)](#package-types)
-* [[Dependencies](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#dependencies)](#dependencies)
-* [[Repository](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#repository)](#repository)
-* [[Stable Release Model](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#stable-release-model)](#stable-release-model)
-* [[External Upstream Packages](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#external-upstream-packages)](#external-upstream-packages)
-* [[Security](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#security)](#security)
-* [[Security Limitations](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#security-limitations)](#security-limitations)
-* [[Architecture](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#architecture)](#architecture)
-* [[Installation Flow](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#installation-flow)](#installation-flow)
-* [[Local Repository Testing](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#local-repository-testing)](#local-repository-testing)
-* [[Development](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#development)](#development)
-* [[Troubleshooting](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#troubleshooting)](#troubleshooting)
-* [[References](https://chatgpt.com/c/6aada9d4-67a8-83e9-8e2c-3f48b64e09c7#references)](#references)
+* [[Goals](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#goals)](#goals)
+* [[Project Status](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#project-status)](#project-status)
+* [[Installation](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#installation)](#installation)
+* [[First Use](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#first-use)](#first-use)
+* [[Commands](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#commands)](#commands)
+* [[Package Format](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#package-format)](#package-format)
+* [[Package Types](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#package-types)](#package-types)
+* [[Versions](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#versions)](#versions)
+* [[Dependencies](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#dependencies)](#dependencies)
+* [[Repository](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#repository)](#repository)
+* [[Stable Release Model](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#stable-release-model)](#stable-release-model)
+* [[External Upstream Packages](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#external-upstream-packages)](#external-upstream-packages)
+* [[Security](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#security)](#security)
+* [[Security Limitations](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#security-limitations)](#security-limitations)
+* [[Architecture](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#architecture)](#architecture)
+* [[Transaction Flow](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#transaction-flow)](#transaction-flow)
+* [[Background Transactions](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#background-transactions)](#background-transactions)
+* [[Local Repository Testing](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#local-repository-testing)](#local-repository-testing)
+* [[Development](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#development)](#development)
+* [[Troubleshooting](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#troubleshooting)](#troubleshooting)
+* [[References](https://chatgpt.com/c/6aad7668-46e8-83ea-a230-563e5543a0ef#references)](#references)
 
 ---
 
 # Goals
 
-yspm focuses on:
+yspm is designed around a few practical goals:
 
 * A small and predictable CLI
+* Dependency-aware package installation
+* Multi-package transactions
 * Stable numbered repository releases
-* Package metadata and dependency handling
-* SHA-256 package verification
+* Version constraints
+* Package conflict detection
+* File ownership tracking
+* SHA-256 verification
 * Local package caching
-* Safe installation and removal
+* Safe staging and rollback
+* Explicit and automatic package tracking
+* Background package operations
 * A simple Go codebase
-* Clear separation between package metadata and package contents
-* Explicit and predictable package upgrades
+* Clear separation between repository metadata and installed package state
 
-The goal is not to reproduce the full complexity of a distribution package manager.
+The goal is not to reproduce every feature of a mature distribution package manager immediately.
 
-The goal is to build a small package manager that is understandable, usable, and extensible.
+The goal is to build a package manager that is understandable, usable, and extensible enough to become a foundation for a future Linux distribution.
 
 ---
 
 # Project Status
 
-`v0.1.0` is the first release of yspm.
+`v0.2.0` is the second release of yspm.
 
-The first release intentionally keeps the feature set small.
+The first release established the basic repository and package-management workflow.
 
-The yspm client currently focuses on consuming repository metadata and managing packages locally. Repository administration, package-building tools, and advanced repository infrastructure are outside the scope of this release.
+`v0.2.0` expands that foundation with:
 
-Future versions may expand the package format, repository system, release management, security model, and developer tooling.
+* Dependency resolution
+* Version constraints
+* Alternative dependencies
+* Multi-package transactions
+* Parallel downloads
+* Package caching
+* SHA-256 verification
+* Transaction locking
+* Staging
+* Rollback handling
+* File ownership tracking
+* Conflict detection
+* Explicit/automatic installation tracking
+* `autoremove`
+* Dependency inspection
+* Background transactions
+* Transaction history
+* Upgrade detection
+* Stable-release protection
+* Local consistency checks
+* Optional Ed25519 repository signature verification
+* Executable integration
+* Desktop application integration
+
+Repository administration and package building remain separate concerns.
 
 ---
 
@@ -310,7 +435,7 @@ git clone https://github.com/Yassine-Jemi01/yspm.git
 cd yspm
 ```
 
-Build the executable:
+Build:
 
 ```bash
 go build -o yspm ./cmd/yspm
@@ -324,14 +449,14 @@ Run:
 
 ## User-Local Installation
 
-Install the executable into the user's local binary directory:
+Install the executable:
 
 ```bash
 mkdir -p ~/.local/bin
 cp yspm ~/.local/bin/
 ```
 
-Make sure `~/.local/bin` is included in `PATH`.
+Make sure `~/.local/bin` is in `PATH`.
 
 Check:
 
@@ -339,7 +464,7 @@ Check:
 echo "$PATH"
 ```
 
-Then verify the installation:
+Then:
 
 ```bash
 yspm --help
@@ -355,13 +480,13 @@ Refresh repository metadata:
 yspm update
 ```
 
-Search for a package:
+Search for packages:
 
 ```bash
 yspm search firefox
 ```
 
-Inspect package metadata:
+Inspect a package:
 
 ```bash
 yspm info firefox
@@ -373,13 +498,25 @@ Install a package:
 yspm install firefox
 ```
 
+Install several packages together:
+
+```bash
+yspm install firefox brave git vscode
+```
+
 List installed packages:
 
 ```bash
 yspm list
 ```
 
-Upgrade installed packages:
+Check available upgrades:
+
+```bash
+yspm list --upgradable
+```
+
+Upgrade packages:
 
 ```bash
 yspm upgrade
@@ -397,21 +534,21 @@ yspm remove firefox
 
 ## `update`
 
-Refresh repository metadata for the currently selected stable release.
+Refresh repository metadata:
 
 ```bash
 yspm update
 ```
 
-`update` refreshes repository information.
+`update` refreshes the currently selected stable repository.
 
-It does **not** install packages or upgrade installed packages.
+It does not install or upgrade packages by itself.
 
 ---
 
 ## `search`
 
-Search package names and descriptions.
+Search package names and descriptions:
 
 ```bash
 yspm search firefox
@@ -419,7 +556,7 @@ yspm search browser
 yspm search editor
 ```
 
-Search operates on repository metadata and does not require downloading the package itself.
+The search operates on repository metadata.
 
 ---
 
@@ -431,55 +568,93 @@ Display package metadata:
 yspm info firefox
 ```
 
-Information may include:
+Information can include:
 
 * Name
 * Version
+* Revision
 * Description
 * Architecture
 * Package type
 * License
 * Dependencies
+* Recommends
+* Suggests
+* Conflicts
+* Provides
+* Replaces
 * Size
 * SHA-256 checksum
+* Homepage
+* Download URL
 
 ---
 
 ## `install`
 
-Install a package and its dependencies.
+Install one or more packages:
 
 ```bash
-yspm install ripgrep
+yspm install firefox
 ```
 
-If a package depends on other packages, yspm resolves and installs those dependencies first.
-
-For example:
+Multiple packages can be resolved as one transaction:
 
 ```bash
-yspm install devkit
+yspm install firefox brave git vscode
 ```
 
-may install:
+The general installation process is:
 
 ```text
-ripgrep
-fzf
-bat
-eza
-devkit
+repository lookup
+        ↓
+dependency resolution
+        ↓
+transaction plan
+        ↓
+parallel downloads
+        ↓
+SHA-256 verification
+        ↓
+staging
+        ↓
+conflict validation
+        ↓
+commit
+        ↓
+database update
 ```
 
-Installation includes:
+---
 
-1. Repository lookup
-2. Dependency resolution
-3. Package retrieval
-4. SHA-256 verification
-5. Temporary extraction
-6. Installation
-7. Local state update
+## `remove`
+
+Remove installed packages:
+
+```bash
+yspm remove firefox
+```
+
+Multiple packages can be specified:
+
+```bash
+yspm remove firefox brave
+```
+
+yspm checks installed dependencies before removal so a package cannot be removed while another installed package still requires it.
+
+---
+
+## `autoremove`
+
+Remove automatically installed packages that are no longer required:
+
+```bash
+yspm autoremove
+```
+
+Packages explicitly requested by the user are protected from automatic removal.
 
 ---
 
@@ -491,79 +666,182 @@ List installed packages:
 yspm list
 ```
 
+Show only packages with available upgrades:
+
+```bash
+yspm list --upgradable
+```
+
+Show explicitly installed packages:
+
+```bash
+yspm list --explicit
+```
+
+---
+
+## `depends`
+
+Show the dependency tree:
+
+```bash
+yspm depends firefox
+```
+
+---
+
+## `why`
+
+Explain why an installed package is required:
+
+```bash
+yspm why ripgrep
+```
+
+This is especially useful for automatically installed dependencies.
+
+---
+
+## `explain`
+
+Explain dependency metadata and resolution:
+
+```bash
+yspm explain firefox
+```
+
 ---
 
 ## `upgrade`
 
-Upgrade installed packages within the currently selected stable release:
+Upgrade packages within the current stable repository release:
 
 ```bash
 yspm upgrade
 ```
 
-`upgrade` only considers package versions available inside the selected repository release.
-
-It does not silently move the system to another repository release.
+The operation does not silently switch the system to another repository release.
 
 ---
 
-## `remove`
+## `clean`
 
-Remove an installed package:
+Remove cached package archives:
 
 ```bash
-yspm remove ripgrep
+yspm clean
 ```
 
-yspm prevents removal when another installed package still depends on the requested package.
+---
 
-This prevents installed dependency relationships from being broken accidentally.
+## `check`
+
+Check installed package state:
+
+```bash
+yspm check
+```
+
+The check can detect missing installation directories, missing owned files, and missing executable links.
+
+---
+
+## `history`
+
+Show transaction history:
+
+```bash
+yspm history
+```
+
+---
+
+## `transaction`
+
+Inspect a transaction by ID:
+
+```bash
+yspm transaction <id>
+```
+
+---
+
+## `release`
+
+Show the selected stable repository release:
+
+```bash
+yspm release
+```
 
 ---
 
 # Package Format
 
-yspm separates package metadata from package contents.
+Repository metadata is separated from package contents.
 
-Repository metadata provides enough information for yspm to search, inspect, resolve, download, and verify packages.
+The repository index provides the information required to search, inspect, resolve, download, and verify packages.
 
-## Example
-
-A package entry can contain:
+A package entry can contain fields such as:
 
 ```json
 {
   "name": "ripgrep",
   "version": "15.2.0",
+  "revision": 1,
   "description": "Line-oriented search tool",
   "os": "linux",
   "architecture": "x86_64",
   "kind": "binary",
+  "format": "tar.gz",
   "license": "MIT OR Unlicense",
   "size": 1234567,
   "url": "packages/ripgrep/ripgrep-15.2.0.tar.gz",
   "sha256": "64-character-hex-string",
-  "dependencies": []
+  "dependencies": [],
+  "recommends": [],
+  "suggests": [],
+  "conflicts": [],
+  "provides": [],
+  "replaces": [],
+  "entry": "ripgrep",
+  "command": "rg",
+  "desktop": false,
+  "homepage": "https://example.org"
 }
 ```
 
-## Metadata Fields
+## Metadata
 
-| Field          | Description               |
-| -------------- | ------------------------- |
-| `name`         | Package name              |
-| `version`      | Package version           |
-| `description`  | Short package description |
-| `os`           | Target operating system   |
-| `architecture` | Target CPU architecture   |
-| `kind`         | Package type              |
-| `license`      | Software license          |
-| `size`         | Package size in bytes     |
-| `url`          | Package location          |
-| `sha256`       | Expected SHA-256 checksum |
-| `dependencies` | Required package names    |
+Supported package metadata includes:
 
-The exact fields used by a package depend on its type and repository metadata.
+| Field          | Description                         |
+| -------------- | ----------------------------------- |
+| `name`         | Package name                        |
+| `version`      | Package version                     |
+| `revision`     | Repository/package revision         |
+| `description`  | Package description                 |
+| `os`           | Target operating system             |
+| `architecture` | Target CPU architecture             |
+| `kind`         | Package type                        |
+| `format`       | Archive format                      |
+| `license`      | Software license                    |
+| `maintainer`   | Package maintainer                  |
+| `size`         | Package size                        |
+| `url`          | Package download location           |
+| `sha256`       | Expected SHA-256 checksum           |
+| `dependencies` | Required dependencies               |
+| `recommends`   | Recommended packages                |
+| `suggests`     | Suggested packages                  |
+| `conflicts`    | Conflicting packages                |
+| `provides`     | Virtual capabilities provided       |
+| `replaces`     | Packages that may be replaced       |
+| `entry`        | Executable entry                    |
+| `command`      | Command name                        |
+| `desktop`      | Whether desktop integration is used |
+| `desktop_name` | Desktop application name            |
+| `categories`   | Desktop categories                  |
+| `homepage`     | Project homepage                    |
 
 ---
 
@@ -573,26 +851,25 @@ The exact fields used by a package depend on its type and repository metadata.
 
 Command-line software distributed as an archive.
 
-Examples include:
+Examples:
 
 ```text
 ripgrep
 fzf
 fd
 bat
-zoxide
-lazygit
-delta
 eza
+curl
+wget
 ```
 
 ---
 
 ## `app`
 
-Graphical applications distributed using their upstream archive.
+Graphical applications distributed using an upstream archive.
 
-Examples include:
+Examples can include:
 
 ```text
 Firefox
@@ -604,9 +881,7 @@ Visual Studio Code
 
 ## `appimage`
 
-Applications distributed as a single AppImage file.
-
-Example:
+Applications distributed as a single AppImage:
 
 ```text
 Obsidian
@@ -616,7 +891,7 @@ Obsidian
 
 ## `meta`
 
-A meta package contains no application files.
+A meta package contains no application payload.
 
 It only declares dependencies.
 
@@ -636,7 +911,15 @@ Example:
 }
 ```
 
-Meta packages are useful for defining groups of packages without shipping application files themselves.
+Meta packages can be used to define useful groups of software.
+
+---
+
+## `system`
+
+`system` is reserved for future native distribution packages.
+
+The long-term purpose is to allow yspm to manage packages built against the distribution's own shared libraries and stable ABI.
 
 ---
 
@@ -644,7 +927,7 @@ Meta packages are useful for defining groups of packages without shipping applic
 
 Package versions are explicit.
 
-For example:
+Example:
 
 ```text
 ripgrep 15.2.0
@@ -652,47 +935,68 @@ ripgrep 15.2.1
 ripgrep 15.3.0
 ```
 
-The repository maintainer determines which versions are included in each stable repository release.
+A package can also have a repository revision:
 
-A package may receive a newer version while the system remains on the same stable repository release.
+```text
+version: 1.2.3
+revision: 2
+```
+
+This allows a distribution to rebuild or patch the same upstream version without pretending that the upstream project released a new version.
+
+The repository maintainer controls which versions and revisions belong to each stable release.
 
 ---
 
 # Dependencies
 
-Packages can declare dependencies by package name.
+Dependencies are resolved before an installation transaction modifies package state.
 
-For example:
+Simple dependency:
 
-```json
-{
-  "name": "devkit",
-  "dependencies": [
-    "ripgrep",
-    "fzf",
-    "bat",
-    "eza"
-  ]
-}
+```text
+ripgrep
 ```
 
-When installing `devkit`, yspm resolves its dependencies before installing the requested package.
+Version constraints:
 
-Dependencies can also contain their own dependencies.
+```text
+openssl>=3.0
+foo=1.2
+lib<2.0
+foo<=1.9
+foo!=1.5
+```
+
+Alternative dependencies:
+
+```text
+editor|editor-bin
+```
+
+Package relationships can also declare:
+
+```text
+Conflicts
+Provides
+Replaces
+Recommends
+Suggests
+```
 
 The dependency graph is resolved recursively.
-
-Circular dependencies are rejected.
 
 Example:
 
 ```text
-A → B
-B → C
-C → A
+A
+└── B
+    └── C
 ```
 
-This type of dependency cycle cannot be resolved normally.
+Circular dependency graphs are rejected when they cannot be resolved safely.
+
+Before installation, yspm attempts to produce a complete transaction plan rather than changing installed state package by package.
 
 ---
 
@@ -700,7 +1004,7 @@ This type of dependency cycle cannot be resolved normally.
 
 yspm uses numbered stable repository releases.
 
-A repository can be organized like this:
+The repository can be organized as:
 
 ```text
 repo/
@@ -711,9 +1015,14 @@ repo/
         └── index.json
 ```
 
-`v0.1.0` uses repository release `1`.
+The current official repository uses **release 1**.
 
-Each numbered release represents a stable package catalog.
+The yspm application version and repository release are separate concepts:
+
+```text
+yspm application:   v0.2.0
+repository release: 1
+```
 
 ---
 
@@ -728,19 +1037,7 @@ yspm search firefox
 yspm info firefox
 ```
 
-without downloading the actual package first.
-
-The index may contain:
-
-* Package names
-* Versions
-* Descriptions
-* Package types
-* Architectures
-* Dependencies
-* Download locations
-* Package sizes
-* SHA-256 checksums
+without downloading package archives.
 
 ---
 
@@ -756,7 +1053,7 @@ Release 2
 Release 3
 ```
 
-A system remains attached to its selected release until an explicit release transition is performed.
+A system remains attached to its selected release.
 
 For example:
 
@@ -780,11 +1077,13 @@ yspm upgrade
 
 updates packages available inside Release 1.
 
-The system does not silently jump from:
+The system does not silently change:
 
 ```text
 Release 1 → Release 2
 ```
+
+A future release migration can be introduced as an explicit operation.
 
 ---
 
@@ -804,116 +1103,80 @@ ripgrep 15.2.1
 ripgrep 15.3.0
 ```
 
-The repository maintainer controls which package versions enter the stable release.
-
-This allows packages to receive updates without automatically moving the entire system to another repository snapshot.
-
----
-
-## `update` vs `upgrade`
-
-### `update`
-
-```bash
-yspm update
-```
-
-Refreshes repository metadata.
-
-### `upgrade`
-
-```bash
-yspm upgrade
-```
-
-Updates installed packages using versions available inside the selected release.
-
-Neither operation changes the selected stable repository release.
-
----
-
-## Future Release Transitions
-
-A future version of yspm may provide an explicit operation such as:
-
-```bash
-yspm release upgrade 2
-```
-
-The exact interface is intentionally not part of `v0.1.0`.
-
-A future release transition may perform additional validation before changing the repository release used by the system.
+The repository maintainer decides which package versions and revisions enter the stable release.
 
 ---
 
 # External Upstream Packages
 
-Large applications can point directly to official upstream download locations instead of storing their binaries inside the yspm repository.
+Large applications can reference official upstream download locations rather than storing package archives directly inside the repository.
 
-For example, repository metadata may reference an upstream package URL:
+Example:
 
 ```json
 {
   "name": "example-app",
+  "version": "1.0.0",
   "url": "https://example.org/releases/example.tar.gz"
 }
 ```
 
-This keeps the repository smaller while allowing yspm to manage package metadata and verification.
+This keeps repository metadata small while allowing yspm to manage:
 
-External package downloads are still expected to be verified against the SHA-256 checksum stored in repository metadata.
+* package identity
+* version information
+* dependency metadata
+* download locations
+* checksums
+* installation state
+
+External downloads are still expected to be verified against repository metadata.
 
 ---
 
 # Security
 
-Package managers execute software downloaded from external sources, so package integrity is a core requirement.
-
-yspm uses several checks to reduce the risk of installing corrupted or incorrectly retrieved packages.
-
----
+Package managers handle software downloaded from external sources, so package integrity and transaction safety are important parts of yspm.
 
 ## SHA-256 Verification
 
-Every installable non-meta package is expected to provide a SHA-256 checksum.
+Every installable non-meta package is expected to provide a valid SHA-256 checksum.
 
-The installation process is conceptually:
+The process is:
 
 ```text
 download
    ↓
 calculate SHA-256
    ↓
-compare with repository metadata
+compare against metadata
    ↓
 match?
- ┌─┴───────────────┐
-yes                no
- ↓                  ↓
-continue           reject
+ ┌─┴────────────┐
+yes             no
+ ↓               ↓
+continue        reject
 ```
 
-If the calculated checksum does not match the repository metadata, installation stops.
-
-This protects against corrupted or altered package contents.
+A checksum mismatch stops the installation.
 
 ---
 
 ## Cache Verification
 
-Packages stored in the local cache are not automatically trusted.
+Cached package archives are not automatically trusted.
 
-Before a cached package is reused, yspm can verify its SHA-256 checksum against repository metadata.
+Before reuse, yspm can verify the cached archive against its expected checksum.
 
-If the cached file does not match the expected checksum, it must not be treated as a valid package.
+An invalid cached archive is discarded and downloaded again.
 
 ---
 
 ## Archive Safety
 
-Package archives must not be able to write files outside their intended installation directory.
+Archive paths are validated before files are extracted.
 
-During extraction, archive paths are validated so that paths escaping the intended directory are rejected.
+Paths attempting to escape the intended staging directory are rejected.
 
 For example:
 
@@ -921,88 +1184,116 @@ For example:
 ../../etc/passwd
 ```
 
-must not be allowed to escape the intended extraction location.
+must not be able to write outside the package's extraction area.
 
 ---
 
-## Stable Release Protection
+## File Conflict Detection
 
-The selected stable repository release acts as an additional boundary.
+The package database tracks file ownership.
 
-`upgrade` only considers packages from the currently selected release.
+If one installed package owns a path and another package attempts to claim it without an explicit replacement relationship, the transaction is rejected.
 
-A newer repository release is not selected automatically merely because it exists.
+---
+
+## Transaction Locking
+
+Only one transaction can modify package state at a time.
+
+This prevents concurrent package operations from corrupting the local package database.
+
+---
+
+## Repository Signatures
+
+yspm supports optional detached Ed25519 verification for repository metadata.
+
+Configuration:
+
+```text
+YSPM_REQUIRE_SIGNATURES=1
+YSPM_REPOSITORY_SIGNATURE=<signature URL or path>
+YSPM_REPOSITORY_PUBLIC_KEY=<hex or base64 Ed25519 public key>
+```
+
+SHA-256 verifies package content integrity.
+
+Ed25519 signatures can additionally authenticate repository metadata when the trusted public key is known.
 
 ---
 
 # Security Limitations
 
-The first release does not yet implement:
+`v0.2.0` does not yet implement every feature expected from a production distribution repository.
 
-* Repository signing
-* Package signatures
+Areas that remain future work include:
+
+* Mandatory repository signatures by default
+* Per-package cryptographic signatures
 * TUF-style metadata
 * Transparency logs
+* Key rotation and revocation infrastructure
+* Reproducible-build verification
 * Sandboxed package installation
+* Full native system package handling
 
-SHA-256 provides file-integrity verification.
+SHA-256 alone does not prove the identity of the publisher.
 
-It does **not** prove the identity of the publisher by itself.
-
-Cryptographic repository signing and stronger trust models are possible areas for future releases.
+The project documents these limitations explicitly rather than treating checksum verification as a complete trust model.
 
 ---
 
 # Architecture
 
-yspm is divided into small internal components.
+The current project is divided into small internal components:
 
 ```text
 cmd/yspm
-    |
-    v
+   |
+   v
 manager
-    |
-    +---- repo
-    |
-    +---- store
-    |
-    +---- config
-    |
-    +---- model
+   |
+   +---- repo
+   |
+   +---- store
+   |
+   +---- config
+   |
+   +---- model
 ```
-
-The architecture separates user-facing command handling from package-management logic and local state.
-
----
 
 ## CLI
 
-The executable entry point lives in:
+The executable entry point is:
 
 ```text
-cmd/yspm
+cmd/yspm/main.go
 ```
 
-It handles user-facing command dispatch and argument processing.
+The CLI handles:
 
-The CLI delegates package operations to the manager layer.
+* command dispatch
+* arguments
+* command flags
+* user-facing output
+
+Package-management logic is delegated to the manager.
 
 ---
 
 ## Manager
 
-The manager layer coordinates package-management operations such as:
+The manager coordinates:
 
-* Search
-* Install
-* Remove
-* Upgrade
-* List
-* Package information
-* Dependency resolution
-
-The manager acts as the central coordinator between the CLI and lower-level components.
+* repository access
+* dependency resolution
+* installs
+* removals
+* upgrades
+* package searches
+* package information
+* transactions
+* background operations
 
 ---
 
@@ -1010,93 +1301,208 @@ The manager acts as the central coordinator between the CLI and lower-level comp
 
 The repository layer handles:
 
-* Loading package metadata
-* Refreshing repository data
-* Looking up packages
-* Selecting the stable repository release
-* Accessing package information
+* repository index loading
+* metadata caching
+* package lookup support
+* downloads
+* SHA-256 verification
+* archive extraction
+* executable discovery
+* archive path safety
+* stable repository validation
+
+Current repository code lives under:
+
+```text
+internal/repo/
+```
 
 ---
 
 ## Store
 
-The store layer manages local state.
+The store manages local package state.
 
-Typical paths include:
+It records information such as:
 
 ```text
-~/.cache/yspm/
-~/.local/share/yspm/
-~/.local/bin/
+stable release
+installed packages
+versions
+revisions
+dependencies
+install reason
+owned files
+checksums
+installation timestamps
+transaction history
 ```
 
-The cache stores downloaded package files.
-
-The local data directory stores yspm state such as installed-package information.
-
-The local binary directory can contain links to installed executable files.
+The current database format is JSON so the state remains easy to inspect while the project is still small.
 
 ---
 
 ## Config
 
-The configuration layer handles local configuration and repository selection.
+The configuration layer handles:
 
-This keeps configuration concerns separate from package-management logic.
+* repository selection
+* cache location
+* package database location
+* executable directory
+* desktop application directory
+* signature configuration
+
+Environment variables include:
+
+```text
+YSPM_REPOSITORY
+YSPM_DATA_DIR
+YSPM_CACHE_DIR
+YSPM_BIN_DIR
+YSPM_APPLICATIONS_DIR
+YSPM_REQUIRE_SIGNATURES
+YSPM_REPOSITORY_SIGNATURE
+YSPM_REPOSITORY_PUBLIC_KEY
+```
 
 ---
 
 ## Model
 
-The model layer defines package metadata and related structures.
+The model package defines structures representing:
 
-Keeping models separate from command handling makes the code easier to test and maintain.
+* packages
+* dependencies
+* repository indexes
+* installed packages
+* transactions
 
 ---
 
-# Installation Flow
+# Transaction Flow
 
-A simplified installation flow is:
+A package-changing transaction follows this general process:
 
 ```text
-package request
-      ↓
-repository lookup
-      ↓
+requested packages
+        ↓
 dependency resolution
-      ↓
-cache / download
-      ↓
+        ↓
+transaction plan
+        ↓
+parallel downloads
+        ↓
 SHA-256 verification
-      ↓
+        ↓
 temporary staging
-      ↓
-installation
-      ↓
+        ↓
+file/conflict validation
+        ↓
+commit
+        ↓
 database update
 ```
 
-The design intentionally separates these stages so a failed download or integrity check does not immediately become an installed package.
+The key design principle is:
 
-Temporary staging also provides a controlled location for validating package contents before they are moved into their final installation location.
+**resolve and validate before mutation.**
+
+The transaction engine also uses a state lock to prevent simultaneous package database modifications.
+
+If a commit or database update fails, rollback logic restores changes made during the transaction.
+
+---
+
+# Background Transactions
+
+Long-running operations can run in the background:
+
+```bash
+yspm install firefox vscode --background
+```
+
+or:
+
+```bash
+yspm upgrade --background
+```
+
+The command creates a transaction ID:
+
+```text
+Transaction 9c1a2b3c4d5e started in background.
+```
+
+Inspect it:
+
+```bash
+yspm transaction 9c1a2b3c4d5e
+```
+
+View transaction history:
+
+```bash
+yspm history
+```
+
+Background workers use the same transaction engine as foreground operations.
+
+---
+
+# Installation Paths
+
+Default user-local paths include:
+
+```text
+~/.cache/yspm/
+~/.local/share/yspm/
+~/.local/bin/
+~/.local/share/applications/
+```
+
+The cache contains repository metadata and downloaded packages.
+
+The data directory contains package state and transaction information.
+
+Executable links can be placed under:
+
+```text
+~/.local/bin/
+```
+
+GUI applications can receive desktop integration under:
+
+```text
+~/.local/share/applications/
+```
 
 ---
 
 # Local Repository Testing
 
-For development and testing, a local repository index can be selected with:
+For development, use a local repository index:
 
 ```bash
 YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm update
 ```
 
-Then test repository operations:
+Search it:
 
 ```bash
 YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm search firefox
 ```
 
-This allows development against a local repository without changing the normal repository configuration.
+Dedicated state directories can also be used to isolate tests:
+
+```text
+YSPM_DATA_DIR
+YSPM_CACHE_DIR
+YSPM_BIN_DIR
+YSPM_APPLICATIONS_DIR
+```
+
+This makes it possible to test yspm without modifying the normal host package state.
 
 ---
 
@@ -1104,7 +1510,7 @@ This allows development against a local repository without changing the normal r
 
 ## Source Tree
 
-The project is organized approximately as:
+The current source tree is approximately:
 
 ```text
 yspm/
@@ -1114,16 +1520,25 @@ yspm/
 ├── internal/
 │   ├── config/
 │   ├── manager/
+│   │   ├── manager.go
+│   │   ├── version.go
+│   │   └── version_test.go
 │   ├── model/
 │   ├── repo/
+│   │   ├── release.go
+│   │   ├── repo.go
+│   │   └── repo_test.go
 │   └── store/
 ├── repo/
 │   └── releases/
 │       └── 1/
 │           └── index.json
+├── docs/
+│   ├── ARCHITECTURE.md
+│   └── WIKI.md
 ├── go.mod
 ├── README.md
-└── .gitignore
+└── LICENSE
 ```
 
 ---
@@ -1138,7 +1553,7 @@ go build -o yspm ./cmd/yspm
 
 ## Tests
 
-Run the complete test suite:
+Run the test suite:
 
 ```bash
 go test ./...
@@ -1156,22 +1571,6 @@ go vet ./...
 
 ---
 
-## Local Repository
-
-Use a local repository index while developing:
-
-```bash
-YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm update
-```
-
-Then:
-
-```bash
-YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm search firefox
-```
-
----
-
 ## Development Principles
 
 The project favors:
@@ -1181,13 +1580,9 @@ The project favors:
 * Standard-library solutions where practical
 * Explicit security checks
 * Tests around package-management behavior
+* Predictable behavior
 * Minimal unnecessary complexity
 * Separation of concerns
-* Predictable behavior
-
-The goal is not to reproduce the full complexity of a distribution package manager.
-
-The goal is to build a small package manager that is understandable, usable, and extensible.
 
 ---
 
@@ -1210,12 +1605,6 @@ Then check:
 echo "$PATH"
 ```
 
-You can also run the executable directly:
-
-```bash
-./yspm --help
-```
-
 ---
 
 ## Package Not Found
@@ -1226,19 +1615,19 @@ Refresh repository metadata:
 yspm update
 ```
 
-Then search again:
+Then search:
 
 ```bash
 yspm search <package>
 ```
 
-If the package still cannot be found, it may not be included in the currently selected repository release.
+The package may not exist in the currently selected repository release.
 
 ---
 
 ## Repository Update Fails
 
-Verify that the configured repository is reachable and that the repository index is valid.
+Check that the repository URL or local index is reachable.
 
 For local development:
 
@@ -1250,97 +1639,93 @@ YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm update
 
 ## SHA-256 Checksum Mismatch
 
-A checksum mismatch means that the downloaded or cached file does not match the checksum recorded in repository metadata.
+A checksum mismatch means the downloaded or cached package does not match repository metadata.
 
 Do not bypass the verification.
 
-The package should be downloaded again and the repository metadata should be checked.
+Download the package again and verify that repository metadata is correct.
 
 ---
 
-## Dependency Cycle Detected
+## Dependency Resolution Fails
 
-A dependency cycle occurs when packages depend on one another in a loop.
-
-For example:
-
-```text
-A → B
-B → C
-C → A
-```
-
-The repository metadata must be corrected before the dependency graph can be resolved.
-
----
-
-## Package Already Installed
-
-If yspm reports that a package is already installed, inspect installed packages:
+Inspect the package:
 
 ```bash
-yspm list
+yspm explain <package>
 ```
 
-To remove it:
+Inspect dependencies:
 
 ```bash
-yspm remove <package>
+yspm depends <package>
 ```
 
-Then reinstall it if necessary.
+Possible causes include:
+
+* missing dependency
+* unsatisfied version constraint
+* dependency conflict
+* unsupported architecture
+* unsupported operating system
 
 ---
 
 ## Package Cannot Be Removed
 
-yspm prevents removal when another installed package still depends on it.
+yspm may prevent removal because another installed package depends on it.
 
-For example:
+Check:
 
-```text
-devkit
-  └── ripgrep
+```bash
+yspm why <package>
 ```
-
-Removing `ripgrep` while `devkit` still depends on it would break the dependency relationship.
-
-Remove or update the dependent package first.
 
 ---
 
-## Development Checks
+## Transaction Already Running
 
-When debugging a development build, run:
+If another transaction holds the package-state lock, wait for it to finish before starting another package-changing operation.
+
+For a background operation:
 
 ```bash
-go test ./...
-go vet ./...
+yspm history
 ```
 
-Then rebuild:
+and:
 
 ```bash
-go build -o yspm ./cmd/yspm
-```
-
-For repository-specific testing:
-
-```bash
-YSPM_REPOSITORY="$PWD/repo/releases/1/index.json" ./yspm update
+yspm transaction <id>
 ```
 
 ---
 
 # References
 
-The project was informed by studying package-management concepts, documentation, and source code from established projects, including:
+The project was informed by studying package-management concepts, documentation, and source code from established projects.
 
-* Go documentation
-* Debian APT documentation and source
-* Fedora Packaging Guidelines
-* DNF source
-* Arch Linux pacman documentation
+### Go
+
+* [[Go Documentation](https://go.dev/doc/)](https://go.dev/doc/)
+
+### Debian
+
+* [[Debian Reference — Package Management](https://www.debian.org/doc/manuals/debian-reference/ch02)](https://www.debian.org/doc/manuals/debian-reference/ch02)
+* [[Debian Package Basics](https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html)](https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html)
+* [[Debian Dependency Hell](https://wiki.debian.org/DependencyHell)](https://wiki.debian.org/DependencyHell)
+
+### Fedora
+
+* [[Fedora Packaging Guidelines](https://docs.fedoraproject.org/en-US/packaging-guidelines/)](https://docs.fedoraproject.org/en-US/packaging-guidelines/)
+
+### DNF
+
+* [[DNF5 source](https://github.com/rpm-software-management/dnf5)](https://github.com/rpm-software-management/dnf5)
+
+### Pacman
+
+* [[Pacman manual](https://man.archlinux.org/man/pacman.8)](https://man.archlinux.org/man/pacman.8)
 
 These references are used for learning and architectural inspiration.
 
@@ -1348,11 +1733,23 @@ yspm is an independent implementation and does not copy their source code.
 
 ---
 
+# Image Sources
+
+The images used on this page are real third-party assets:
+
+* [[Go Logo — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Go_Logo_Blue.svg)](https://commons.wikimedia.org/wiki/File:Go_Logo_Blue.svg)
+* [[Tux — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tux.svg)](https://commons.wikimedia.org/wiki/File:Tux.svg)
+* [[Fedora DNF example — Fedora Brasil](https://fedorabr.org/discussion/496/tutorial-atualizando-o-fedora-38-e-39-para-o-fedora-40)](https://fedorabr.org/discussion/496/tutorial-atualizando-o-fedora-38-e-39-para-o-fedora-40)
+
+The project does not claim ownership of these third-party images or trademarks.
+
+---
+
 # License
 
-yspm is distributed under the project's selected open-source license.
+yspm is distributed under the **GNU General Public License v3.0**.
 
-See the repository license file for the complete license text.
+See the repository `LICENSE` file for the complete license text.
 
 ---
 
@@ -1360,6 +1757,18 @@ See the repository license file for the complete license text.
 
 `yspm` is intentionally small.
 
-Its design prioritizes understandable code, explicit behavior, package integrity checks, dependency handling, stable repository releases, and a simple user-facing workflow.
+The project focuses on:
 
-The project may grow over time, but complexity should only be introduced when it provides a clear benefit to package management.
+```text
+dependency handling
+      +
+safe transactions
+      +
+package state
+      +
+stable releases
+      +
+package integrity
+```
+
+The architecture is designed to grow toward a real distribution package manager without introducing complexity unless that complexity provides a clear package-management benefit.
